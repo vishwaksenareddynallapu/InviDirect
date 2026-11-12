@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@layer theme, base, components, utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --background: 42 32% 96%;
+  --foreground: 203 28% 17%;
+  --border: 38 17% 86%;
+  --input: 38 17% 86%;
+  --card: 42 38% 99%;
+  --card-foreground: 203 28% 17%;
+  --popover: 42 38% 99%;
+  --popover-foreground: 203 28% 17%;
+  --primary: 169 62% 30%;
+  --primary-foreground: 45 38% 97%;
+  --secondary: 38 25% 91%;
+  --secondary-foreground: 203 28% 17%;
+  --muted: 40 24% 92%;
+  --muted-foreground: 204 11% 48%;
+  --accent: 19 75% 53%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 2 66% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 169 62% 30%;
+  --chart-1: 169 62% 30%;
+  --chart-2: 19 75% 53%;
+  --chart-3: 199 40% 51%;
+  --chart-4: 43 74% 57%;
+  --chart-5: 257 25% 57%;
+  --sidebar: 205 30% 17%;
+  --sidebar-foreground: 45 32% 94%;
+  --sidebar-border: 205 22% 25%;
+  --sidebar-accent: 203 25% 24%;
+  --sidebar-primary: 169 55% 43%;
+  --app-font-sans: 'Manrope', sans-serif;
+  --app-font-mono: 'DM Mono', monospace;
+  --radius: 0.7rem;
+  --elevate-1: rgba(29, 51, 58, .035);
+  --elevate-2: rgba(29, 51, 58, .08);
+}
+.dark {
+  --background: 205 27% 12%;
+  --foreground: 42 30% 93%;
+  --border: 203 18% 27%;
+  --input: 203 18% 27%;
+  --card: 205 24% 16%;
+  --card-foreground: 42 30% 93%;
+  --popover: 205 24% 16%;
+  --popover-foreground: 42 30% 93%;
+  --primary: 169 55% 47%;
+  --primary-foreground: 205 30% 12%;
+  --secondary: 204 19% 23%;
+  --secondary-foreground: 42 30% 93%;
+  --muted: 204 19% 23%;
+  --muted-foreground: 203 12% 67%;
+  --accent: 19 75% 57%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 2 66% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 169 55% 47%;
+  --chart-1: 169 55% 47%;
+  --chart-2: 19 75% 57%;
+  --chart-3: 199 50% 60%;
+  --chart-4: 43 74% 62%;
+  --chart-5: 257 30% 70%;
+  --sidebar: 205 32% 10%;
+  --sidebar-foreground: 45 32% 94%;
+  --sidebar-border: 205 22% 20%;
+  --sidebar-accent: 203 25% 18%;
+  --sidebar-primary: 169 55% 47%;
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  button, input, select { font: inherit; }
+}
+.mono { font-family: var(--app-font-mono); }
+.grain { position: relative; isolation: isolate; }
+.grain::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+.enter { animation: enter .42s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* InviDirect dashboard visual refresh: blue-white enterprise workspace */
+.invidirect-dashboard { color:#142744; }
+.invidirect-dashboard .id-kpi { display:flex; align-items:center; gap:14px; min-width:0; border:1px solid #dce7f5; border-radius:10px; background:#fff; padding:18px 18px; box-shadow:0 3px 12px rgba(24,61,108,.035); }
+.invidirect-dashboard .id-kpi-icon { display:flex; width:43px; height:43px; flex:0 0 auto; align-items:center; justify-content:center; border-radius:999px; }
+.invidirect-dashboard .id-kpi-icon.blue {background:#e4efff;color:#2477ed}.invidirect-dashboard .id-kpi-icon.violet{background:#efebff;color:#745cf0}.invidirect-dashboard .id-kpi-icon.mint{background:#e2f7ef;color:#159b78}.invidirect-dashboard .id-kpi-icon.rose{background:#ffe9eb;color:#e34f5b}
+.invidirect-dashboard .id-kpi p { font-size:11px; font-weight:700; color:#4c607c; }
+.invidirect-dashboard .id-kpi strong { display:block; margin-top:4px; font-size:26px; line-height:1.2; letter-spacing:-.045em; font-weight:800; color:#142b4e; overflow-wrap:anywhere; }
+.invidirect-dashboard .id-kpi small { display:block; margin-top:5px; font-size:10px; color:#8090a7; }
+.invidirect-dashboard .id-panel { border-color:#dce7f5; background:#fff; box-shadow:0 3px 14px rgba(28,66,119,.035); }
+.invidirect-dashboard .id-panel [class*="border-b"] { border-color:#e8eff8; }
+.invidirect-dashboard .id-intelligence-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #e7eef8; padding:17px 20px; }
+.invidirect-dashboard .id-intelligence-head h3 { font-size:16px; font-weight:800; letter-spacing:-.035em; color:#152c50; }
+.invidirect-dashboard .id-intelligence-head p { margin-top:3px; font-size:11px; color:#71839d; }
+.invidirect-dashboard .id-spark { display:flex; height:38px; width:38px; flex:0 0 auto; align-items:center; justify-content:center; color:#2878f0; }
+.invidirect-dashboard .id-ai-badge { border-radius:5px; background:#e7f0ff; padding:4px 6px; color:#226fe4; font-size:9px; font-weight:800; letter-spacing:.06em; }
+.invidirect-dashboard .id-outline-button { white-space:nowrap; border:1px solid #d9e5f5; border-radius:7px; padding:8px 10px; color:#285d9d; font-size:10px; font-weight:700; }
+.invidirect-dashboard .id-outline-button:hover { background:#f4f8ff; }
+.invidirect-dashboard .id-subcard { border:1px solid #e1eaf6; border-radius:9px; padding:14px; background:#fff; }
+.invidirect-dashboard .id-overline { font-size:9px; font-weight:800; letter-spacing:.13em; color:#8798ae; }
+.invidirect-dashboard .id-status-good { border-radius:999px; background:#e1f7ed; padding:4px 7px; color:#16875f; font-size:9px; font-weight:700; }
+.invidirect-dashboard .id-big-number { display:block; font-size:21px; font-weight:800; letter-spacing:-.04em; color:#1a355a; }
+.invidirect-dashboard .id-caption { display:block; margin-top:3px; color:#8190a5; font-size:10px; }
+.invidirect-dashboard .id-footnote { margin-top:12px; font-size:9px; line-height:1.5; color:#91a0b2; }
+.invidirect-dashboard .id-mini-product { display:flex; align-items:center; gap:8px; border-bottom:1px solid #edf2f8; padding:10px 0; }
+.invidirect-dashboard .id-mini-product b,.invidirect-dashboard .id-alert-row b,.invidirect-dashboard .id-activity-row b { display:block; font-size:11px; font-weight:700; color:#243a5a; }
+.invidirect-dashboard .id-mini-product small,.invidirect-dashboard .id-alert-row small,.invidirect-dashboard .id-activity-row small { display:block; margin-top:4px; font-size:9px; color:#8292a8; }
+.invidirect-dashboard .id-mini-product strong { white-space:nowrap; font-size:10px; color:#526783; }
+.invidirect-dashboard .id-alert-dot { height:8px; width:8px; flex:0 0 auto; border-radius:50%; background:#f59b38; }
+.invidirect-dashboard .id-text-link { align-items:center; color:#2675e7; font-size:10px; font-weight:700; }
+.invidirect-dashboard .id-text-link:hover { color:#1557b3; }
+.invidirect-dashboard .id-chart-card { min-width:0; border:1px solid #e1eaf6; border-radius:9px; padding:16px; background:#fff; }
+.invidirect-dashboard .id-chart-card h4 { font-size:12px; font-weight:800; color:#243a5a; }
+.invidirect-dashboard .id-chart-card p { margin-top:3px; font-size:10px; color:#8191a7; }
+.invidirect-dashboard .id-legend-in,.invidirect-dashboard .id-legend-out { display:inline-block; width:8px; height:8px; border-radius:2px; }
+.invidirect-dashboard .id-legend-in { background:#2879f6; }.invidirect-dashboard .id-legend-out{background:#9c8af6}
+.invidirect-dashboard .id-chart-grid { display:grid; grid-template-columns:28px minmax(0,1fr); min-height:220px; }
+.invidirect-dashboard .id-y-labels { display:flex; flex-direction:column; justify-content:space-between; padding:0 7px 26px 0; text-align:right; font-size:9px; color:#8292a8; }
+.invidirect-dashboard .id-bars { position:relative; display:flex; min-width:0; align-items:stretch; justify-content:space-around; gap:5px; border-bottom:1px solid #dce7f5; background:repeating-linear-gradient(to bottom,transparent 0,transparent 52px,#eaf0f8 53px,#eaf0f8 54px); }
+.invidirect-dashboard .id-bar-group { display:flex; min-width:0; flex:1; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; }
+.invidirect-dashboard .id-bar-pair { display:flex; height:185px; width:100%; align-items:flex-end; justify-content:center; gap:3px; }
+.invidirect-dashboard .id-bar-pair i { display:block; width:min(38%,20px); min-height:2px; border-radius:4px 4px 0 0; }
+.invidirect-dashboard .id-bar-in { background:linear-gradient(180deg,#4e9bff,#2475f0); }.invidirect-dashboard .id-bar-out{background:linear-gradient(180deg,#c4b8ff,#8d79f1)}
+.invidirect-dashboard .id-bar-group small { height:20px; white-space:nowrap; font-size:8px; color:#8292a8; }
+.invidirect-dashboard .id-chart-empty { display:flex; align-items:center; justify-content:center; padding:30px 12px; font-size:11px; color:#8191a7; text-align:center; }
+.invidirect-dashboard .id-chart-note { display:flex; align-items:flex-start; gap:7px; margin-top:13px; border-radius:7px; background:#f5f8fd; padding:9px 10px; font-size:9px; line-height:1.5; color:#7386a0; }
+.invidirect-dashboard .id-table th { padding:10px 13px; background:#f5f8fd; font-size:9px; font-weight:700; color:#7b8da6; text-transform:uppercase; letter-spacing:.06em; }
+.invidirect-dashboard .id-table td { padding:11px 13px; border-top:1px solid #edf2f8; font-size:10px; color:#5b6e88; }
+.invidirect-dashboard .id-table td b { display:block; font-size:10px; color:#243a5a; }
+.invidirect-dashboard .id-table td small { display:block; margin-top:3px; font-size:9px; color:#8b9ab0; }
+.invidirect-dashboard .id-pill { display:inline-flex; border-radius:999px; padding:4px 7px; font-size:8px; font-weight:800; text-transform:capitalize; }
+.invidirect-dashboard .id-pill.success {background:#e0f7ec;color:#16845e}.invidirect-dashboard .id-pill.warning{background:#fff1db;color:#b46b16}.invidirect-dashboard .id-pill.danger{background:#ffe7e9;color:#cb4652}
+.invidirect-dashboard .id-activity-row,.invidirect-dashboard .id-alert-row { display:flex; align-items:flex-start; gap:11px; padding:13px 17px; }
+.invidirect-dashboard .id-activity-icon,.invidirect-dashboard .id-connect-icon { display:flex; width:32px; height:32px; flex:0 0 auto; align-items:center; justify-content:center; border-radius:50%; background:#e5efff; color:#2875e9; }
+.invidirect-dashboard .id-alert-icon { display:flex; width:32px; height:32px; flex:0 0 auto; align-items:center; justify-content:center; border-radius:50%; background:#fff0dc; color:#c27a22; }
+.invidirect-dashboard .id-progress { height:7px; overflow:hidden; border-radius:999px; background:#edf2f9; }
+.invidirect-dashboard .id-progress span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#5ba3ff,#2875ee); }
+.invidirect-dashboard .id-connect-icon { height:42px; width:42px; background:#e4f7ef; color:#159b78; }
+.invidirect-dashboard .id-primary-button { align-items:center; border-radius:7px; background:#2677ed; padding:9px 12px; color:white; font-size:10px; font-weight:800; }
+.invidirect-dashboard .id-primary-button:hover { background:#175ec5; }
+@media(max-width:640px){.invidirect-dashboard .id-kpi{padding:14px}.invidirect-dashboard .id-kpi strong{font-size:22px}.invidirect-dashboard .id-intelligence-head{padding:14px}.invidirect-dashboard .id-chart-card{padding:12px}.invidirect-dashboard .id-bar-group small{font-size:7px}}
